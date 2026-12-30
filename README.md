@@ -4,7 +4,38 @@
 
 A small Python reference implementation for experimenting with separated strategy, risk, and execution responsibilities. The objective is not to claim alpha, but to demonstrate how a trading research workflow can be reproducible, governed, and evaluated before integrating any real infrastructure.
 
-**v0.1 · Python 3.11+ · No runtime dependencies · Simulation only**
+**v0.2 · Python 3.11+ · No runtime dependencies · Simulation only**
+
+## Interactive dashboard
+
+Start the local visual research terminal:
+
+```bash
+python3 -m quantlab.dashboard
+```
+
+Open **http://127.0.0.1:8765**. No credentials are needed for the explicitly labeled synthetic demo or user-imported CSV. Configure any ticker, historical dates, one of three strategies (moving averages, momentum, mean reversion), starting capital, allocation, observed drawdown halt, fees and slippage. Explore equity versus a simple buy-and-hold benchmark, price and drawdown charts; inspect fills and export the complete JSONL audit. Each backtest starts a separate in-memory manual paper account using its last historical close. Reset it at any time; this is not a live brokerage account.
+
+### Real historical data and AI
+
+Get your own Alpaca paper-environment API credentials from [Alpaca](https://alpaca.markets/) and set these **locally** before launching. Do not commit keys or share them in issues.
+
+```bash
+export APCA_API_KEY_ID="your-alpaca-key"
+export APCA_API_SECRET_KEY="your-alpaca-secret"
+# Optional: use a data feed your plan supports (default iex).
+export ALPACA_FEED="iex"
+# Optional: AI analysis (usage may incur API charges).
+export OPENAI_API_KEY="your-openai-api-key"
+export OPENAI_MODEL="gpt-4.1-mini"
+python3 -m quantlab.dashboard
+```
+
+Select **Alpaca historical data** to request genuine split-adjusted daily bars. The searchable [Alpaca asset catalog](https://docs.alpaca.markets/us/reference/get-v2-assets-1) covers active US equity assets supported by that provider, not an authoritative Robinhood listing. Manual ticker input and historical CSV import broaden coverage. Robinhood supports additional security types and selected OTC/foreign listings; actual data availability varies with feed, coverage and entitlement. See the [historical bars API](https://docs.alpaca.markets/us/reference/stockbars).
+
+With an OpenAI key, **Analyze results** sends only the simulated summary, symbol, source and strategy to the Responses API (with storage disabled in the request); it does not send account credentials or execute trades. Without a key it generates a clearly labeled deterministic local analysis. The data and AI provider integrations are tested with simulated API responses; live authentication requires user credentials and an internet connection.
+
+**Operational scope:** local-only single-user prototype. Daily historical bars are not real-time quotes. Paper balances reset on a new replay/server restart; manual orders use the displayed historical close with configured fee/slippage and enforce cash, holding and allocation limits. The backtest's sticky drawdown halt applies to automated replay, not the standalone static manual practice account. No orders are ever sent to Alpaca or Robinhood.
 
 ## Architecture
 
