@@ -1,5 +1,12 @@
 # Changelog
 
+## Hosted edition (Strategy Chat)
+
+- Sync the deployed Worker dashboard into the repository.
+- Connect real Alpaca historical data from the private session.
+- Generate, validate and revise custom trading rules with local parsing or optional OpenAI API.
+- Dependency-free local Node.js adapter, test suite and CI.
+
 ## 0.2.0
 
 - Local interactive dashboard, read-only Alpaca historical data/catalog and CSV import.

@@ -6,6 +6,20 @@ A small Python reference implementation for experimenting with separated strateg
 
 **v0.2 · Python 3.11+ · No runtime dependencies · Simulation only**
 
+## Hosted edition with Strategy Chat
+
+The latest private web-dashboard source is included in [hosted/](hosted/README.md). It includes the real-data connection form, browser-session paper account, configurable strategy chat, custom rule validation and backtesting. This is the same Worker implementation deployed to the private Site; the Python edition below remains available as an independent reference harness.
+
+Run the latest edition directly from a local or Codex checkout (Node.js 20+):
+
+```bash
+cd hosted
+npm test
+npm run dev
+```
+
+Open http://127.0.0.1:8765. Do not commit API credentials.
+
 ## Interactive dashboard
 
 Start the local visual research terminal:
