@@ -153,3 +153,7 @@ Educational software for offline simulations only. It does not execute real trad
 ### Hosted news sentiment watchlist
 
 The hosted edition now monitors configurable ticker-specific Alpaca news approximately every minute in an active browser tab, with five research labels, optional OpenAI sentiment classification, source links and stale-data handling. See [hosted documentation](hosted/README.md#news-sentiment-watchlist) for setup and limitations. No trade orders are generated from news.
+
+### Automated sentiment paper trading and MCP
+
+The hosted dashboard includes a separate opt-in simulated portfolio, using actual Alpaca bid/ask quotes during the regular market session, and a read-only Site MCP for the latest private sentiment report. See [hosted documentation](hosted/README.md#sentiment-paper-trader-and-mcp). No live trades or automatic Robinhood forwarding.

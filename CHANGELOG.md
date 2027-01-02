@@ -29,3 +29,9 @@ This is a new simulation harness, not a release of the upstream project.
 - Editable 9-symbol default watchlist (up to 20), real Alpaca news polling, source evidence and five research labels.
 - Optional OpenAI sentiment assessment, conservative strong-score evidence gating, local heuristic fallback, and stale-feed handling.
 - Added endpoint regression tests and documentation.
+
+## Sentiment paper trading and MCP
+
+- Five-level signal execution in a separate simulated cash-only portfolio, with position and budget limits, current quote checks, and duplicate-fingerprint prevention.
+- Read-only MCP signal report and policy tools, private per-user snapshot, copy and email draft sharing.
+- Added paper simulation and MCP isolation/staleness tests.
