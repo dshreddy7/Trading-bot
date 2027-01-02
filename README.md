@@ -149,3 +149,7 @@ This distribution includes the [MIT license](LICENSE). Each referenced third-par
 ## Disclaimer
 
 Educational software for offline simulations only. It does not execute real trades, provide investment advice, guarantee risk limits, or forecast performance. Real trading can involve substantial losses, gaps, slippage, fees, and operational failures. The included data is entirely synthetic.
+
+### Hosted news sentiment watchlist
+
+The hosted edition now monitors configurable ticker-specific Alpaca news approximately every minute in an active browser tab, with five research labels, optional OpenAI sentiment classification, source links and stale-data handling. See [hosted documentation](hosted/README.md#news-sentiment-watchlist) for setup and limitations. No trade orders are generated from news.

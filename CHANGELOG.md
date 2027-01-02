@@ -23,3 +23,9 @@
 - Credited reference snapshot of Viprasol Tech's Awesome Trading Bots.
 
 This is a new simulation harness, not a release of the upstream project.
+
+## News sentiment watchlist
+
+- Editable 9-symbol default watchlist (up to 20), real Alpaca news polling, source evidence and five research labels.
+- Optional OpenAI sentiment assessment, conservative strong-score evidence gating, local heuristic fallback, and stale-feed handling.
+- Added endpoint regression tests and documentation.
